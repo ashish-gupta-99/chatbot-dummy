@@ -1,0 +1,25 @@
+# RAG Chatbot Project Rules
+
+## Code Style
+- Use Python 3.13+ modern typing: list[str], dict[str, int], str | None
+- No old-style typing: List, Dict, Optional, Union
+- All data structures must use Pydantic models
+- Prefer async/await for I/O operations
+
+## Architecture
+- Leverage Agno features: don't reimplement session/history
+- Keep abstractions minimal: only wrap when necessary
+- Use FastAPI streaming with StreamingResponse
+- Validate all inputs with Pydantic
+
+## Testing
+- Use pytest with pytest_check for assertions
+- Use pytest.raises for expected errors
+- No mocks in integration tests
+- Real sample files in tests/data/
+- Tests should fail loudly, never hide errors
+
+## Documentation
+- Document why custom abstractions exist
+- Keep docstrings focused on "why", not "what"
+- Use type hints instead of documenting types in docstrings
